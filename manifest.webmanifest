@@ -1,0 +1,17 @@
+{
+  "name": "Control de Cocina",
+  "short_name": "Control Cocina",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#14231f",
+  "description": "Control de entradas, salidas e inventario de cocina.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

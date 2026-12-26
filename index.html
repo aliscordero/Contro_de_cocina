@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14231f">
+<meta name="description" content="Control de inventario de cocina: entradas, salidas e historial.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Control de Cocina</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17221e;background:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:#14231f;color:white;padding:22px 18px 18px}
+header h1{margin:0;font-size:23px;letter-spacing:.3px}header p{margin:5px 0 0;color:#c8d6d0;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;color:#43534c;margin:0 0 14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#16a36a}.dot.off{background:#d18b25}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stat,.panel{background:white;border:1px solid #e1e9e4;border-radius:15px;padding:14px}
+.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:#68766f}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+button{font:inherit;border:0;border-radius:11px;padding:12px;background:#e6ede8;color:#20332b;font-weight:650;cursor:pointer}
+button.active,.primary{background:#176b4c;color:white}
+button:disabled{opacity:.5}
+.panel h2{font-size:18px;margin:0 0 13px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;border:1px solid #cfdad3;border-radius:10px;padding:12px;background:white;color:#17221e}
+textarea{min-height:70px;resize:vertical}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segment button.selected{outline:2px solid #176b4c;background:#e8f4ee;color:#14583f}
+.submit{width:100%;margin-top:16px;padding:14px}
+.muted{color:#6c7972;font-size:12px;line-height:1.45}
+.empty{text-align:center;padding:30px 12px;color:#68766f}
+.item{padding:12px 0;border-bottom:1px solid #edf1ee;display:flex;justify-content:space-between;gap:12px}
+.item:last-child{border:0}.item b{display:block}.item small{color:#748078}
+.qty{font-weight:750;white-space:nowrap}.positive{color:#168253}.negative{color:#b44c40}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#eef2ef;color:#52635a}
+footer{font-size:11px;color:#7a867f;text-align:center;padding:18px}
+.hidden{display:none!important}
+@media(max-width:380px){.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>Control de Cocina</h1><p>Inventario · Proteínas · Guarniciones</p></header>
+<main>
+<div class="status"><span id="dot" class="dot"></span><span id="connection">Con conexión</span><span class="pill">Guardado en este teléfono</span></div>
+<section class="stats">
+ <div class="stat"><strong id="productCount">0</strong><span>Productos</span></div>
+ <div class="stat"><strong id="entryCount">0</strong><span>Entradas</span></div>
+ <div class="stat"><strong id="exitCount">0</strong><span>Salidas</span></div>
+</section>
+<nav>
+ <button class="active" data-tab="movement">Movimiento</button>
+ <button data-tab="stock">Inventario</button>
+ <button data-tab="history">Historial</button>
+</nav>
+<section id="movement" class="panel">
+ <h2>Registrar movimiento</h2>
+ <div class="segment">
+  <button id="entryBtn" class="selected" type="button">＋ Entrada</button>
+  <button id="exitBtn" type="button">− Salida</button>
+ </div>
+ <form id="movementForm">
+  <label for="product">Producto</label><input id="product" autocomplete="off" placeholder="Ej. Pechuga de pollo" required maxlength="80">
+  <label for="quantity">Cantidad</label><input id="quantity" type="number" min="0.001" step="0.001" placeholder="Ej. 5" required>
+  <label for="unit">Unidad</label><select id="unit"><option>kg</option><option>g</option><option>porciones</option><option>unidades</option><option>litros</option></select>
+  <label for="area">Procedencia / destino</label><select id="area"><option>Almacén</option><option>Cocina caliente</option><option>Cocina fría</option><option>Parrilla</option><option>Otra estación</option></select>
+  <label for="responsible">Responsable (opcional)</label><input id="responsible" placeholder="Nombre">
+  <label for="notes">Observaciones (opcional)</label><textarea id="notes" placeholder="Novedades, lote, merma..."></textarea>
+  <button class="primary submit" type="submit">Guardar entrada</button>
+ </form>
+ <p class="muted">Las salidas no pueden superar la existencia disponible del producto y unidad seleccionados.</p>
+</section>
+<section id="stock" class="panel hidden"><h2>Inventario actual</h2><div id="stockList" class="empty">Todavía no hay productos. Registra una entrada para comenzar.</div></section>
+<section id="history" class="panel hidden"><h2>Historial de movimientos</h2><div id="historyList" class="empty">Todavía no hay movimientos registrados.</div></section>
+<footer>Versión inicial · Los datos se guardan localmente en este dispositivo.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

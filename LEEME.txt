@@ -1,0 +1,18 @@
+CONTROL DE COCINA — VERSIÓN INICIAL
+
+Qué incluye:
+- Registro de entradas y salidas.
+- Inventario calculado automáticamente por producto y unidad.
+- Historial de movimientos.
+- Almacenamiento local en el navegador.
+- Caché de la aplicación para abrirla sin conexión después de instalarla/cargarla una primera vez.
+
+IMPORTANTE:
+1. Esta versión guarda los datos solamente en el navegador de este teléfono.
+2. No borres los datos del sitio ni desinstales/limpies el navegador sin exportar una copia; aún no hay copia en la nube.
+3. Aunque la app puede funcionar sin internet, la sincronización real entre dispositivos requiere configurar un servicio de nube/backend. Esa parte no está habilitada todavía.
+4. Para instalar como PWA, los archivos deben estar publicados en un hosting HTTPS. Luego abre la dirección en Chrome Android y usa “Instalar aplicación” o “Añadir a pantalla de inicio”.
+5. El almacenamiento local no equivale a una copia de seguridad.
+
+Próximo paso recomendado:
+Publicar estos archivos en un hosting HTTPS y luego conectar una base de datos en la nube con sincronización y copias de seguridad.
